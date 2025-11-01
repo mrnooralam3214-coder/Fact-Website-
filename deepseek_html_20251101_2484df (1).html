@@ -1,0 +1,2398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N4Facts - Amazing Facts Daily</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --danger: #e63946;
+            --gray: #6c757d;
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --light: #121212;
+            --dark: #f8f9fa;
+            --gray: #adb5bd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            transition: var(--transition);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Live Banner */
+        .live-banner {
+            background-color: var(--accent);
+            color: white;
+            padding: 8px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .live-text {
+            white-space: nowrap;
+            animation: scrollText 20s linear infinite;
+        }
+
+        @keyframes scrollText {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            background: linear-gradient(rgba(67, 97, 238, 0.1), rgba(58, 12, 163, 0.1));
+            position: relative;
+            overflow: hidden;
+        }
+
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: var(--gray);
+        }
+
+        .slogan {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .section-header p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Fact Cards */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .fact-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            position: relative;
+            height: 250px;
+            perspective: 1000px;
+        }
+
+        .dark-mode .fact-card {
+            background-color: #1e1e1e;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .fact-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .fact-card:hover .fact-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .fact-card-front, .fact-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .fact-card-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .fact-category {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--accent);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .fact-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .fact-card p {
+            color: var(--gray);
+        }
+
+        .dark-mode .fact-card p {
+            color: #ccc;
+        }
+
+        .fact-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .fact-btn {
+            background: none;
+            border: none;
+            color: var(--dark);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .dark-mode .fact-btn {
+            color: var(--light);
+        }
+
+        .fact-btn:hover {
+            color: var(--accent);
+        }
+
+        .fact-btn.active {
+            color: var(--accent);
+        }
+
+        /* Quiz Section */
+        .quiz-container {
+            background-color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .dark-mode .quiz-container {
+            background-color: #1e1e1e;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-progress {
+            width: 100%;
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .dark-mode .quiz-progress {
+            background-color: #333;
+        }
+
+        .quiz-progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            width: 30%;
+            transition: width 0.3s ease;
+        }
+
+        .quiz-question {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-option {
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .dark-mode .quiz-option {
+            background-color: #2d2d2d;
+        }
+
+        .quiz-option:hover {
+            background-color: #e9ecef;
+        }
+
+        .dark-mode .quiz-option:hover {
+            background-color: #3d3d3d;
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background-color: rgba(67, 97, 238, 0.1);
+        }
+
+        .quiz-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .quiz-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quiz-next {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .quiz-next:hover {
+            background-color: var(--secondary);
+        }
+
+        .quiz-submit {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .quiz-submit:hover {
+            background-color: #3aa8d8;
+        }
+
+        /* Categories Section */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 1rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            font-size: 1.3rem;
+        }
+
+        /* Today's Fact */
+        .todays-fact {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem;
+            border-radius: 12px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .todays-fact::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .todays-fact-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .todays-fact h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .todays-fact p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+        }
+
+        /* Random Fact Button */
+        .random-fact-section {
+            text-align: center;
+        }
+
+        .random-fact-btn {
+            background: linear-gradient(to right, var(--accent), #ff6b9d);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(247, 37, 133, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .random-fact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(247, 37, 133, 0.4);
+        }
+
+        .random-fact-result {
+            margin-top: 2rem;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: none;
+        }
+
+        .dark-mode .random-fact-result {
+            background-color: #1e1e1e;
+        }
+
+        /* Search Section */
+        .search-section {
+            background-color: #f8f9fa;
+            padding: 3rem 0;
+        }
+
+        .dark-mode .search-section {
+            background-color: #1a1a1a;
+        }
+
+        .search-container {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 50px;
+            border: 2px solid #e9ecef;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            background-color: white;
+        }
+
+        .dark-mode .search-input {
+            background-color: #2d2d2d;
+            border-color: #444;
+            color: white;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-btn:hover {
+            background: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .dark-mode footer {
+            background-color: #0a0a0a;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #adb5bd;
+        }
+
+        .developer-credit {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--accent);
+        }
+
+        /* Scroll to Top Button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 999;
+        }
+
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        /* Comment Section */
+        .comments-section {
+            margin-top: 3rem;
+        }
+
+        .comment-form {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .dark-mode .comment-form {
+            background-color: #1e1e1e;
+        }
+
+        .comment-form textarea {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            resize: vertical;
+            min-height: 100px;
+            margin-bottom: 1rem;
+            font-family: inherit;
+        }
+
+        .dark-mode .comment-form textarea {
+            background-color: #2d2d2d;
+            border-color: #444;
+            color: white;
+        }
+
+        .comment-submit {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .comment-submit:hover {
+            background-color: var(--secondary);
+        }
+
+        .comments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .comment {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .dark-mode .comment {
+            background-color: #1e1e1e;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .comment-author {
+            font-weight: 600;
+        }
+
+        .comment-date {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .comment-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+
+        .comment-action {
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .comment-action:hover {
+            color: var(--primary);
+        }
+
+        /* Fact Counter */
+        .fact-counter {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 1.2rem;
+        }
+
+        .counter-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        /* Fact Submission Form */
+        .fact-submission {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .dark-mode .fact-submission {
+            background-color: #1e1e1e;
+        }
+
+        .fact-submission h3 {
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            font-family: inherit;
+        }
+
+        .dark-mode .form-group input,
+        .dark-mode .form-group select,
+        .dark-mode .form-group textarea {
+            background-color: #2d2d2d;
+            border-color: #444;
+            color: white;
+        }
+
+        .submit-fact-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            width: 100%;
+        }
+
+        .submit-fact-btn:hover {
+            background-color: var(--secondary);
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .newsletter h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter p {
+            margin-bottom: 1.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-size: 1rem;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+        }
+
+        .newsletter-btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 0 50px 50px 0;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .newsletter-btn:hover {
+            background-color: #e1156f;
+        }
+
+        /* Leaderboard */
+        .leaderboard {
+            background-color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .dark-mode .leaderboard {
+            background-color: #1e1e1e;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .dark-mode .leaderboard-item {
+            border-bottom-color: #333;
+        }
+
+        .leaderboard-rank {
+            font-size: 1.5rem;
+            font-weight: 700;
+            width: 50px;
+            text-align: center;
+        }
+
+        .leaderboard-user {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .leaderboard-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .leaderboard-score {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Badges Section */
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .badge {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .dark-mode .badge {
+            background-color: #1e1e1e;
+        }
+
+        .badge:hover {
+            transform: translateY(-5px);
+        }
+
+        .badge-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--warning);
+        }
+
+        .badge.bronze .badge-icon {
+            color: #cd7f32;
+        }
+
+        .badge.silver .badge-icon {
+            color: #c0c0c0;
+        }
+
+        .badge.gold .badge-icon {
+            color: #ffd700;
+        }
+
+        /* Poll Section */
+        .poll {
+            background-color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .dark-mode .poll {
+            background-color: #1e1e1e;
+        }
+
+        .poll-option {
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .dark-mode .poll-option {
+            background-color: #2d2d2d;
+        }
+
+        .poll-option:hover {
+            background-color: #e9ecef;
+        }
+
+        .dark-mode .poll-option:hover {
+            background-color: #3d3d3d;
+        }
+
+        .poll-option.selected {
+            border-color: var(--primary);
+            background-color: rgba(67, 97, 238, 0.1);
+        }
+
+        .poll-results {
+            margin-top: 1.5rem;
+        }
+
+        .poll-result {
+            margin-bottom: 1rem;
+        }
+
+        .poll-bar {
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .dark-mode .poll-bar {
+            background-color: #333;
+        }
+
+        .poll-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 5px;
+        }
+
+        /* Fact of the Week */
+        .fact-week {
+            background: linear-gradient(135deg, var(--warning), #e76f51);
+            color: white;
+            padding: 3rem;
+            border-radius: 12px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fact-week::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            animation: rotate 15s linear infinite;
+        }
+
+        .fact-week-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .fact-week h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .fact-week p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+        }
+
+        /* Carousel */
+        .carousel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            padding: 3rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .carousel-controls {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 1rem;
+        }
+
+        .carousel-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .carousel-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* History of the Day */
+        .history-day {
+            background-color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .dark-mode .history-day {
+            background-color: #1e1e1e;
+        }
+
+        .history-event {
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary);
+            background-color: #f8f9fa;
+            margin-bottom: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .dark-mode .history-event {
+            background-color: #2d2d2d;
+        }
+
+        .history-year {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Top 10 Facts */
+        .top-facts {
+            counter-reset: fact-counter;
+        }
+
+        .top-fact {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1rem;
+            counter-increment: fact-counter;
+        }
+
+        .dark-mode .top-fact {
+            background-color: #1e1e1e;
+        }
+
+        .top-fact::before {
+            content: counter(fact-counter);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Audio Player */
+        .audio-player {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .dark-mode .audio-player {
+            background-color: #1e1e1e;
+        }
+
+        .audio-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .audio-btn:hover {
+            background: var(--secondary);
+        }
+
+        .audio-progress {
+            flex: 1;
+            height: 6px;
+            background-color: #e9ecef;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .dark-mode .audio-progress {
+            background-color: #333;
+        }
+
+        .audio-progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            width: 30%;
+        }
+
+        /* Download Button */
+        .download-btn {
+            background: linear-gradient(to right, var(--success), #3aa8d8);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(76, 201, 240, 0.3);
+        }
+
+        /* Favorites Section */
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .favorite-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .dark-mode .favorite-card {
+            background-color: #1e1e1e;
+        }
+
+        .favorite-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .remove-favorite {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        /* Festival Facts */
+        .festival-facts {
+            background: linear-gradient(135deg, #ff6b6b, #ffa726);
+            color: white;
+            padding: 3rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .festival-facts h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* About Us */
+        .about-content {
+            background-color: white;
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .dark-mode .about-content {
+            background-color: #1e1e1e;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            nav {
+                order: 3;
+                width: 100%;
+                margin-top: 1rem;
+                display: none;
+            }
+            
+            nav.show {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .todays-fact {
+                padding: 2rem 1rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-input {
+                border-radius: 50px;
+                margin-bottom: 10px;
+            }
+
+            .newsletter-btn {
+                border-radius: 50px;
+            }
+
+            .carousel-item {
+                padding: 2rem 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 3rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .facts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>N4Facts</span>
+                </div>
+                
+                <nav id="main-nav">
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#facts">Fact Time</a></li>
+                        <li><a href="#quiz">Quiz Time</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#todays-fact">Today's Fact</a></li>
+                        <li><a href="#random-fact">Random Fact</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <button class="theme-toggle" id="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="mobile-menu-btn" id="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Live Banner -->
+    <div class="live-banner">
+        <div class="live-text">
+            🔥 N4Facts Live Now: Join N4Facts community - subscribe now and explore something new every day! 🔥
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div id="particles-js"></div>
+        <div class="container">
+            <h1>N4Facts</h1>
+            <div class="slogan">Join N4Facts community - subscribe now and explore something new every day!</div>
+            <p>Expand your knowledge with fascinating facts from science, history, technology, space, and more. Join our community of curious minds!</p>
+            <a href="#newsletter" class="cta-button">Subscribe Now</a>
+        </div>
+    </section>
+
+    <!-- Fact Time Section -->
+    <section id="facts">
+        <div class="container">
+            <div class="section-header">
+                <h2>Fact Time</h2>
+                <p>Discover amazing facts updated daily. Hover over cards to reveal more details!</p>
+            </div>
+            
+            <div class="facts-grid">
+                <!-- Fact 1 -->
+                <div class="fact-card">
+                    <div class="fact-card-inner">
+                        <div class="fact-card-front">
+                            <div class="fact-category">Science</div>
+                            <h3>The Human Brain</h3>
+                            <p>The human brain can store an estimated 2,500,000 gigabytes of information.</p>
+                            <div class="fact-actions">
+                                <button class="fact-btn like-btn"><i class="far fa-heart"></i></button>
+                                <button class="fact-btn comment-btn"><i class="far fa-comment"></i></button>
+                                <button class="fact-btn share-btn"><i class="fas fa-share-alt"></i></button>
+                            </div>
+                        </div>
+                        <div class="fact-card-back">
+                            <h3>More About This Fact</h3>
+                            <p>That's equivalent to about 300 years of continuous TV shows! The brain's storage capacity is virtually limitless.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Fact 2 -->
+                <div class="fact-card">
+                    <div class="fact-card-inner">
+                        <div class="fact-card-front">
+                            <div class="fact-category">Space</div>
+                            <h3>Neutron Stars</h3>
+                            <p>A neutron star is so dense that a teaspoon of its material would weigh about 10 million tons.</p>
+                            <div class="fact-actions">
+                                <button class="fact-btn like-btn"><i class="far fa-heart"></i></button>
+                                <button class="fact-btn comment-btn"><i class="far fa-comment"></i></button>
+                                <button class="fact-btn share-btn"><i class="fas fa-share-alt"></i></button>
+                            </div>
+                        </div>
+                        <div class="fact-card-back">
+                            <h3>More About This Fact</h3>
+                            <p>Neutron stars are the collapsed cores of massive supergiant stars that have gone supernova.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Fact 3 -->
+                <div class="fact-card">
+                    <div class="fact-card-inner">
+                        <div class="fact-card-front">
+                            <div class="fact-category">Animals</div>
+                            <h3>Octopus Hearts</h3>
+                            <p>Octopuses have three hearts, and two of them stop beating when they swim.</p>
+                            <div class="fact-actions">
+                                <button class="fact-btn like-btn"><i class="far fa-heart"></i></button>
+                                <button class="fact-btn comment-btn"><i class="far fa-comment"></i></button>
+                                <button class="fact-btn share-btn"><i class="fas fa-share-alt"></i></button>
+                            </div>
+                        </div>
+                        <div class="fact-card-back">
+                            <h3>More About This Fact</h3>
+                            <p>This is why octopuses prefer crawling to swimming, as swimming exhausts them.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fact Counter -->
+            <div class="fact-counter">
+                <span class="counter-number" id="fact-counter">157</span>
+                <p>Amazing Facts and Counting!</p>
+            </div>
+
+            <!-- Comment Section -->
+            <div class="comments-section">
+                <h3>User Comments</h3>
+                <div class="comment-form">
+                    <textarea placeholder="Share your thoughts about this fact..."></textarea>
+                    <button class="comment-submit">Post Comment</button>
+                </div>
+                <div class="comments-list">
+                    <div class="comment">
+                        <div class="comment-header">
+                            <span class="comment-author">FactLover42</span>
+                            <span class="comment-date">2 hours ago</span>
+                        </div>
+                        <p>This is mind-blowing! I never knew our brains had such incredible capacity.</p>
+                        <div class="comment-actions">
+                            <button class="comment-action"><i class="far fa-thumbs-up"></i> 12</button>
+                            <button class="comment-action"><i class="far fa-thumbs-down"></i> 2</button>
+                            <button class="comment-action">Reply</button>
+                        </div>
+                    </div>
+                    <div class="comment">
+                        <div class="comment-header">
+                            <span class="comment-author">ScienceGeek</span>
+                            <span class="comment-date">5 hours ago</span>
+                        </div>
+                        <p>I read about this in a neuroscience journal. The brain's plasticity is even more fascinating!</p>
+                        <div class="comment-actions">
+                            <button class="comment-action"><i class="far fa-thumbs-up"></i> 8</button>
+                            <button class="comment-action"><i class="far fa-thumbs-down"></i> 1</button>
+                            <button class="comment-action">Reply</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Time Section -->
+    <section id="quiz">
+        <div class="container">
+            <div class="section-header">
+                <h2>Quiz Time</h2>
+                <p>Test your knowledge with our daily quiz. Challenge yourself and earn points!</p>
+            </div>
+            
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <h3>Science & Nature Quiz</h3>
+                    <div class="quiz-score">Score: <span id="score">0</span>/10</div>
+                </div>
+                
+                <div class="quiz-progress">
+                    <div class="quiz-progress-bar" id="quiz-progress"></div>
+                </div>
+                
+                <div class="quiz-question" id="quiz-question">
+                    Which planet in our solar system has the most moons?
+                </div>
+                
+                <div class="quiz-options">
+                    <div class="quiz-option" data-correct="false">Earth</div>
+                    <div class="quiz-option" data-correct="false">Mars</div>
+                    <div class="quiz-option" data-correct="true">Jupiter</div>
+                    <div class="quiz-option" data-correct="false">Venus</div>
+                </div>
+                
+                <div class="quiz-actions">
+                    <button class="quiz-btn quiz-prev" disabled>Previous</button>
+                    <button class="quiz-btn quiz-next">Next Question</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaderboard Section -->
+    <section id="leaderboard">
+        <div class="container">
+            <div class="section-header">
+                <h2>Leaderboard</h2>
+                <p>Top performers in our weekly quiz challenges</p>
+            </div>
+            
+            <div class="leaderboard">
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank">1</div>
+                    <div class="leaderboard-user">
+                        <div class="leaderboard-avatar">FA</div>
+                        <div class="leaderboard-name">FactAddict</div>
+                    </div>
+                    <div class="leaderboard-score">985 pts</div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank">2</div>
+                    <div class="leaderboard-user">
+                        <div class="leaderboard-avatar">SG</div>
+                        <div class="leaderboard-name">ScienceGeek</div>
+                    </div>
+                    <div class="leaderboard-score">872 pts</div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank">3</div>
+                    <div class="leaderboard-user">
+                        <div class="leaderboard-avatar">QW</div>
+                        <div class="leaderboard-name">QuizWizard</div>
+                    </div>
+                    <div class="leaderboard-score">756 pts</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Categories of Facts</h2>
+                <p>Explore facts by category and expand your knowledge in specific areas</p>
+            </div>
+            
+            <div class="categories-grid">
+                <div class="category-card">
+                    <i class="fas fa-atom"></i>
+                    <h3>Science</h3>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-rocket"></i>
+                    <h3>Space</h3>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-history"></i>
+                    <h3>History</h3>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Technology</h3>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-paw"></i>
+                    <h3>Animals</h3>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Psychology</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Today's Fact Section -->
+    <section id="todays-fact">
+        <div class="container">
+            <div class="todays-fact">
+                <div class="todays-fact-content">
+                    <h2>Today's Special Fact</h2>
+                    <p>The shortest war in history was between Britain and Zanzibar on August 27, 1896. Zanzibar surrendered after 38 minutes.</p>
+                    <div class="fact-actions">
+                        <button class="fact-btn like-btn"><i class="far fa-heart"></i></button>
+                        <button class="fact-btn comment-btn"><i class="far fa-comment"></i></button>
+                        <button class="fact-btn share-btn"><i class="fas fa-share-alt"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fact of the Week Section -->
+    <section id="fact-week">
+        <div class="container">
+            <div class="fact-week">
+                <div class="fact-week-content">
+                    <h2>Fact of the Week</h2>
+                    <p>Honey never spoils. Archaeologists have found pots of honey in ancient Egyptian tombs that are over 3,000 years old and still perfectly good to eat.</p>
+                    <button class="download-btn">
+                        <i class="fas fa-download"></i> Download as Image
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Random Fact Section -->
+    <section id="random-fact" class="random-fact-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Random Fact Generator</h2>
+                <p>Click the button below to discover a random fascinating fact!</p>
+            </div>
+            
+            <button class="random-fact-btn" id="random-fact-btn">
+                <i class="fas fa-random"></i> Generate Random Fact
+            </button>
+            
+            <div class="random-fact-result" id="random-fact-result">
+                <h3>Random Fact</h3>
+                <p id="random-fact-text">Bananas are berries, but strawberries aren't.</p>
+                <div class="fact-actions">
+                    <button class="fact-btn like-btn"><i class="far fa-heart"></i></button>
+                    <button class="fact-btn comment-btn"><i class="far fa-comment"></i></button>
+                    <button class="fact-btn share-btn"><i class="fas fa-share-alt"></i></button>
+                </div>
+            </div>
+
+            <!-- Audio Player -->
+            <div class="audio-player">
+                <button class="audio-btn" id="play-audio">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="audio-progress">
+                    <div class="audio-progress-bar"></div>
+                </div>
+                <span>0:30 / 1:15</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Poll Section -->
+    <section id="poll">
+        <div class="container">
+            <div class="section-header">
+                <h2>Weekly Poll</h2>
+                <p>Which fact category interests you the most?</p>
+            </div>
+            
+            <div class="poll">
+                <div class="poll-option">Science & Technology</div>
+                <div class="poll-option">Space & Astronomy</div>
+                <div class="poll-option">History & Archaeology</div>
+                <div class="poll-option">Animals & Nature</div>
+                <div class="poll-option">Human Body & Psychology</div>
+                
+                <button class="cta-button" style="margin-top: 1.5rem; width: 100%;">Vote Now</button>
+                
+                <div class="poll-results">
+                    <h3>Current Results</h3>
+                    <div class="poll-result">
+                        <div>Science & Technology</div>
+                        <div class="poll-bar">
+                            <div class="poll-fill" style="width: 35%"></div>
+                        </div>
+                        <span>35%</span>
+                    </div>
+                    <div class="poll-result">
+                        <div>Space & Astronomy</div>
+                        <div class="poll-bar">
+                            <div class="poll-fill" style="width: 25%"></div>
+                        </div>
+                        <span>25%</span>
+                    </div>
+                    <div class="poll-result">
+                        <div>History & Archaeology</div>
+                        <div class="poll-bar">
+                            <div class="poll-fill" style="width: 20%"></div>
+                        </div>
+                        <span>20%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Badges Section -->
+    <section id="badges">
+        <div class="container">
+            <div class="section-header">
+                <h2>Earn Badges</h2>
+                <p>Collect achievements as you explore more facts</p>
+            </div>
+            
+            <div class="badges-grid">
+                <div class="badge bronze">
+                    <div class="badge-icon"><i class="fas fa-book"></i></div>
+                    <h3>Fact Reader</h3>
+                    <p>Read 50 facts</p>
+                </div>
+                <div class="badge silver">
+                    <div class="badge-icon"><i class="fas fa-trophy"></i></div>
+                    <h3>Quiz Master</h3>
+                    <p>Score 1000+ points</p>
+                </div>
+                <div class="badge gold">
+                    <div class="badge-icon"><i class="fas fa-star"></i></div>
+                    <h3>Fact Expert</h3>
+                    <p>Complete all categories</p>
+                </div>
+                <div class="badge">
+                    <div class="badge-icon"><i class="fas fa-share-alt"></i></div>
+                    <h3>Social Sharer</h3>
+                    <p>Share 25 facts</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fact Submission Section -->
+    <section id="fact-submission">
+        <div class="container">
+            <div class="section-header">
+                <h2>Submit a Fact</h2>
+                <p>Have an interesting fact to share? Submit it to be featured on N4Facts!</p>
+            </div>
+            
+            <div class="fact-submission">
+                <h3>Share Your Knowledge</h3>
+                <form id="fact-form">
+                    <div class="form-group">
+                        <label for="fact-title">Fact Title</label>
+                        <input type="text" id="fact-title" placeholder="Enter a catchy title for your fact" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fact-content">Fact Description</label>
+                        <textarea id="fact-content" placeholder="Describe your fact in detail" rows="4" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fact-category">Category</label>
+                        <select id="fact-category" required>
+                            <option value="">Select a category</option>
+                            <option value="science">Science</option>
+                            <option value="space">Space</option>
+                            <option value="history">History</option>
+                            <option value="technology">Technology</option>
+                            <option value="animals">Animals</option>
+                            <option value="psychology">Psychology</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fact-source">Source (Optional)</label>
+                        <input type="text" id="fact-source" placeholder="Where did you learn this fact?">
+                    </div>
+                    
+                    <button type="submit" class="submit-fact-btn">Submit Fact</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search for facts, quizzes, or categories...">
+                <button class="search-btn">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section id="newsletter">
+        <div class="container">
+            <div class="newsletter">
+                <h3>Stay Updated with Daily Facts</h3>
+                <p>Subscribe to our newsletter and receive amazing facts directly in your inbox every day!</p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                    <button type="submit" class="newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>About N4Facts</h2>
+                <p>Learn more about our mission and team</p>
+            </div>
+            
+            <div class="about-content">
+                <h3>Our Mission</h3>
+                <p>N4Facts is dedicated to spreading knowledge and curiosity through fascinating facts from various fields. We believe that learning should be fun, engaging, and accessible to everyone.</p>
+                
+                <h3>Our Team</h3>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-avatar">NA</div>
+                        <h4>Noor Alam</h4>
+                        <p>Founder & Developer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About N4Facts</h3>
+                    <p>N4Facts is your daily dose of fascinating information from science, history, technology, space, and more. Join our community of curious minds!</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#facts">Fact Time</a></li>
+                        <li><a href="#quiz">Quiz Time</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#todays-fact">Today's Fact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Science</a></li>
+                        <li><a href="#">Space</a></li>
+                        <li><a href="#">History</a></li>
+                        <li><a href="#">Technology</a></li>
+                        <li><a href="#">Animals</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <p>Have questions or suggestions? We'd love to hear from you!</p>
+                    <div class="search-container">
+                        <input type="email" class="search-input" placeholder="Your email address">
+                        <button class="search-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 N4Facts. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p>
+                <p class="developer-credit">Developed by Noor Alam</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scroll-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Check for saved theme preference
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mainNav = document.getElementById('main-nav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('show');
+        });
+
+        // Like Button Functionality
+        const likeButtons = document.querySelectorAll('.like-btn');
+        likeButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('far')) {
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                    this.classList.add('active');
+                } else {
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                    this.classList.remove('active');
+                }
+            });
+        });
+
+        // Quiz Functionality
+        const quizOptions = document.querySelectorAll('.quiz-option');
+        const quizNextBtn = document.querySelector('.quiz-next');
+        const quizPrevBtn = document.querySelector('.quiz-prev');
+        const quizProgress = document.getElementById('quiz-progress');
+        const quizScore = document.getElementById('score');
+        
+        let currentQuestion = 1;
+        let score = 0;
+        
+        quizOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove selected class from all options
+                quizOptions.forEach(opt => opt.classList.remove('selected'));
+                
+                // Add selected class to clicked option
+                option.classList.add('selected');
+                
+                // Check if answer is correct
+                if (option.getAttribute('data-correct') === 'true') {
+                    score++;
+                    quizScore.textContent = score;
+                }
+            });
+        });
+        
+        quizNextBtn.addEventListener('click', () => {
+            if (currentQuestion < 10) {
+                currentQuestion++;
+                quizProgress.style.width = `${currentQuestion * 10}%`;
+                
+                // Update question (in a real app, this would fetch from a database)
+                document.getElementById('quiz-question').textContent = 
+                    `Question ${currentQuestion}: What is the largest organ in the human body?`;
+                
+                // Reset options
+                quizOptions.forEach(opt => {
+                    opt.classList.remove('selected');
+                    if (currentQuestion === 2) {
+                        if (opt.textContent === 'Skin') {
+                            opt.setAttribute('data-correct', 'true');
+                        } else {
+                            opt.setAttribute('data-correct', 'false');
+                        }
+                    }
+                    // In a real app, we would update options based on current question
+                });
+                
+                // Update option texts for demo (in real app, this would come from database)
+                if (currentQuestion === 2) {
+                    quizOptions[0].textContent = 'Liver';
+                    quizOptions[1].textContent = 'Skin';
+                    quizOptions[2].textContent = 'Heart';
+                    quizOptions[3].textContent = 'Lungs';
+                }
+                
+                // Enable previous button after first question
+                if (currentQuestion > 1) {
+                    quizPrevBtn.disabled = false;
+                }
+            } else {
+                // Show completion message
+                alert(`Quiz completed! Your score: ${score}/10`);
+            }
+        });
+
+        // Random Fact Generator
+        const randomFactBtn = document.getElementById('random-fact-btn');
+        const randomFactResult = document.getElementById('random-fact-result');
+        const randomFactText = document.getElementById('random-fact-text');
+        
+        const randomFacts = [
+            "A single cloud can weigh more than 1 million pounds.",
+            "The Eiffel Tower can be 15 cm taller during the summer due to thermal expansion.",
+            "There are more possible iterations of a game of chess than there are atoms in the known universe.",
+            "A day on Venus is longer than a year on Venus.",
+            "Octopuses have three hearts and blue blood.",
+            "The shortest war in history lasted only 38 minutes.",
+            "Honey never spoils. Archaeologists have found pots of honey in ancient Egyptian tombs that are over 3,000 years old and still perfectly good to eat.",
+            "The world's oldest known recipe is for beer.",
+            "A group of flamingos is called a 'flamboyance'.",
+            "The smell of freshly cut grass is actually a plant distress call."
+        ];
+        
+        randomFactBtn.addEventListener('click', () => {
+            const randomIndex = Math.floor(Math.random() * randomFacts.length);
+            randomFactText.textContent = randomFacts[randomIndex];
+            randomFactResult.style.display = 'block';
+        });
+
+        // Fact Submission Form
+        const factForm = document.getElementById('fact-form');
+        factForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for submitting your fact! Our team will review it and may feature it on N4Facts.');
+            this.reset();
+        });
+
+        // Newsletter Form
+        const newsletterForm = document.querySelector('.newsletter-form');
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            alert(`Thank you for subscribing with ${email}! You'll start receiving daily facts soon.`);
+            this.reset();
+        });
+
+        // Search Functionality
+        const searchInput = document.querySelector('.search-input');
+        const searchBtn = document.querySelector('.search-btn');
+        
+        searchBtn.addEventListener('click', () => {
+            const query = searchInput.value.trim();
+            if (query) {
+                alert(`Searching for: "${query}" - This feature would display results in a full implementation.`);
+            } else {
+                alert('Please enter a search term.');
+            }
+        });
+
+        // Scroll to Top Button
+        const scrollToTopBtn = document.getElementById('scroll-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('show');
+            } else {
+                scrollToTopBtn.classList.remove('show');
+            }
+        });
+        
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Comment Submission
+        const commentSubmit = document.querySelector('.comment-submit');
+        const commentTextarea = document.querySelector('.comment-form textarea');
+        
+        commentSubmit.addEventListener('click', () => {
+            const comment = commentTextarea.value.trim();
+            if (comment) {
+                alert('Comment submitted! In a full implementation, this would add your comment to the list.');
+                commentTextarea.value = '';
+            } else {
+                alert('Please write a comment before submitting.');
+            }
+        });
+
+        // Fact Counter Animation
+        function animateCounter() {
+            const counter = document.getElementById('fact-counter');
+            let count = 0;
+            const target = 157;
+            const increment = target / 50;
+            
+            const timer = setInterval(() => {
+                count += increment;
+                if (count >= target) {
+                    count = target;
+                    clearInterval(timer);
+                }
+                counter.textContent = Math.floor(count);
+            }, 30);
+        }
+        
+        // Audio Player
+        const playAudioBtn = document.getElementById('play-audio');
+        const playAudioIcon = playAudioBtn.querySelector('i');
+        
+        playAudioBtn.addEventListener('click', function() {
+            if (playAudioIcon.classList.contains('fa-play')) {
+                playAudioIcon.classList.remove('fa-play');
+                playAudioIcon.classList.add('fa-pause');
+            } else {
+                playAudioIcon.classList.remove('fa-pause');
+                playAudioIcon.classList.add('fa-play');
+            }
+        });
+
+        // Poll Options
+        const pollOptions = document.querySelectorAll('.poll-option');
+        pollOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                pollOptions.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // Initialize when page loads
+        window.addEventListener('load', () => {
+            animateCounter();
+            
+            // Particles.js Background
+            particlesJS('particles-js', {
+                particles: {
+                    number: { value: 80, density: { enable: true, value_area: 800 } },
+                    color: { value: "#4361ee" },
+                    shape: { type: "circle" },
+                    opacity: { value: 0.5, random: true },
+                    size: { value: 3, random: true },
+                    line_linked: {
+                        enable: true,
+                        distance: 150,
+                        color: "#3a0ca3",
+                        opacity: 0.4,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 2,
+                        direction: "none",
+                        random: true,
+                        straight: false,
+                        out_mode: "out",
+                        bounce: false
+                    }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: {
+                        onhover: { enable: true, mode: "repulse" },
+                        onclick: { enable: true, mode: "push" },
+                        resize: true
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
